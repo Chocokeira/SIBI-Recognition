@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIBI · Python vs TensorFlow.js parity test</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-icon" aria-hidden="true">🧪</div>
+      <div>
+        <h1>Parity test: Python vs browser</h1>
+        <p>Checks the browser ROI preprocessing and the TensorFlow.js model against the Python results exported by the Colab notebook.</p>
+        <span id="loadState" class="pill pill-loading">Running…</span>
+      </div>
+    </header>
+    <div class="info">
+      Needs <code>assets/parity_cases.json</code> from the conversion notebook. Each case uses the same image and the
+      same MediaPipe landmarks as Python, so only the browser crop/resize and the converted model are compared.
+      Pass criteria: same ROI box, ROI pixel difference ≤ 2, same top label, max probability difference ≤ 1e-3.
+    </div>
+    <div id="message" class="message hidden" role="alert"></div>
+    <div class="card">
+      <div class="card-title" id="summary">Results</div>
+      <div style="overflow-x:auto">
+        <table class="results">
+          <thead><tr>
+            <th>Case</th><th>Box</th><th>ROI max |Δ|</th>
+            <th>Python top (conf)</th><th>TF.js on Python ROI</th><th>TF.js on browser ROI</th>
+            <th>max |Δp|</th><th>Result</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="muted" id="backendInfo" style="margin-top:.6rem"></div>
+    </div>
+  </main>
+  <script type="module" src="js/parity.js"></script>
+</body>
+</html>

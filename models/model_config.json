@@ -1,0 +1,50 @@
+{
+  "project_name": "SIBI Alphabet Recognition",
+  "model_filename": "sibi_final.keras",
+  "model_filename_h5": "sibi_final.h5",
+  "classes_filename": "classes_letters.json",
+  "hand_landmarker_filename": "hand_landmarker.task",
+  "dataset_version": "V02",
+  "num_classes": 26,
+  "img_size": 128,
+  "channels": 3,
+  "color_mode": "RGB",
+  "normalization": "rescale_1_over_255_inside_model",
+  "model_architecture": "custom_cnn: 4x[Conv2D-ReLU, BatchNorm, MaxPool] (32-64-128-256) + GAP + Dense256 + Dropout0.5 + Dense softmax",
+  "preprocessing_method": "mediapipe_hand_roi",
+  "roi": {
+    "padding_ratio": 0.25,
+    "square": true,
+    "border_mode": "replicate",
+    "fallback": "full_image",
+    "multi_hand": "union"
+  },
+  "hand_detection": {
+    "num_hands": 1,
+    "min_hand_detection_confidence": 0.6,
+    "min_hand_presence_confidence": 0.5,
+    "min_tracking_confidence": 0.5
+  },
+  "confidence_threshold": 0.85,
+  "smoothing": {
+    "method": "probability_average",
+    "buffer_size": 7
+  },
+  "camera": {
+    "index": 0,
+    "mirror_display": true,
+    "flip_model_input": false
+  },
+  "augmentation_strength": "strong",
+  "leakage_policy": "group_resplit",
+  "versions": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "mediapipe": "0.10.35",
+    "opencv": "4.14.0",
+    "numpy": "2.4.6",
+    "scikit_learn": "1.6.1"
+  },
+  "created_at": "2026-12-11T06:28:58"
+}

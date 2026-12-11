@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIBI Alphabet Recognition · Live Camera</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✋</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- TensorFlow.js (pinned). Only the library and model files are downloaded; frames stay in the browser. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-icon" aria-hidden="true">✋</div>
+      <div>
+        <h1>SIBI Alphabet Recognition</h1>
+        <p>Live camera recognition · Sistem Isyarat Bahasa Indonesia Alphabet Recognition Using Convolutional Neural Network</p>
+        <span class="chip">Classes <b id="chipClasses">–</b></span>
+        <span class="chip">Threshold <b id="chipThreshold">–</b></span>
+        <span class="chip">Runs <b>in your browser</b></span>
+        <span id="loadState" class="pill pill-loading">Loading…</span>
+      </div>
+    </header>
+
+    <div class="info">
+      Hand detection (MediaPipe) and the CNN run entirely on this device. Camera frames are never uploaded.
+      Use your <b>right hand</b> (the model was trained on right-hand signs), keep the whole hand in view, and hold each letter for about one second.
+    </div>
+    <div id="message" class="message hidden" role="alert"></div>
+
+    <section class="layout">
+      <div class="card stage-card">
+        <div id="stage" class="stage">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div id="placeholder" class="placeholder">
+            <div class="placeholder-icon">📷</div>
+            <div>Camera is off</div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="btnStart" class="btn btn-primary" disabled>Start Camera</button>
+          <button id="btnStop" class="btn btn-secondary" disabled>Stop Camera</button>
+          <div class="fps">FPS <b id="fps">–</b></div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <div class="card-title">Recognition result</div>
+          <span id="statusBadge" class="badge badge-idle">Camera off</span>
+          <div id="letter" class="letter letter-idle">–</div>
+          <div id="subtext" class="muted"></div>
+          <div class="muted conf-label">Confidence</div>
+          <div id="confidence" class="conf">–</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Top 3 predictions</div>
+          <div id="bars"></div>
+        </div>
+        <div class="card roi-card">
+          <div>
+            <div class="card-title">Model input (ROI)</div>
+            <div class="muted">128 × 128 crop that the CNN sees</div>
+          </div>
+          <canvas id="roiCanvas" width="128" height="128"></canvas>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="muted footer">
+      <span id="backendInfo">TF.js –</span> · MediaPipe Hand Landmarker ·
+      Upload, model performance and alphabet guide are in the Streamlit app.
+    </footer>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

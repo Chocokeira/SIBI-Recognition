@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-12-11T06:28:58",
+  "model_file": "sibi_final.keras",
+  "dataset_version": "V02",
+  "num_classes": 26,
+  "img_size": 128,
+  "dataset_size": {
+    "train": 1015,
+    "val": 199,
+    "test": 26
+  },
+  "training_accuracy": 0.9990147783251232,
+  "training_loss": 0.00830246414989233,
+  "validation_accuracy": 0.8894472361809045,
+  "validation_loss": 0.45962265133857727,
+  "test_accuracy": 1.0,
+  "test_loss": 0.008653044700622559,
+  "evaluation": {
+    "training": {
+      "n_images": 1015,
+      "accuracy": 0.9990147783251232,
+      "loss": 0.00830246414989233,
+      "precision_macro": 0.9990619136960601,
+      "recall_macro": 0.9987980769230769,
+      "f1_macro": 0.9989146655813322,
+      "precision_weighted": 0.9990388081220714,
+      "recall_weighted": 0.9990147783251232,
+      "f1_weighted": 0.9990130407207582,
+      "n_correct": 1014,
+      "n_wrong": 1
+    },
+    "validation": {
+      "n_images": 199,
+      "accuracy": 0.8894472361809045,
+      "loss": 0.45962265133857727,
+      "precision_macro": 0.8968961593961595,
+      "recall_macro": 0.8968864468864469,
+      "f1_macro": 0.8715761865083133,
+      "precision_weighted": 0.9174517972256665,
+      "recall_weighted": 0.8894472361809045,
+      "f1_weighted": 0.8821456961273693,
+      "n_correct": 177,
+      "n_wrong": 22
+    },
+    "test_official": {
+      "n_images": 26,
+      "accuracy": 1.0,
+      "loss": 0.008653044700622559,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "precision_weighted": 1.0,
+      "recall_weighted": 1.0,
+      "f1_weighted": 1.0,
+      "n_correct": 26,
+      "n_wrong": 0
+    },
+    "test_official_clean": {
+      "n_images": 1,
+      "accuracy": 1.0,
+      "loss": 3.0278701160568744e-05,
+      "precision_macro": 0.038461538461538464,
+      "recall_macro": 0.038461538461538464,
+      "f1_macro": 0.038461538461538464,
+      "precision_weighted": 1.0,
+      "recall_weighted": 1.0,
+      "f1_weighted": 1.0,
+      "n_correct": 1,
+      "n_wrong": 0
+    }
+  },
+  "confidence_threshold": 0.85,
+  "threshold_calibration_validation": [
+    {
+      "threshold": 0.3,
+      "coverage": 0.9849,
+      "accuracy_of_accepted": 0.9031
+    },
+    {
+      "threshold": 0.35,
+      "coverage": 0.9799,
+      "accuracy_of_accepted": 0.9077
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.9749,
+      "accuracy_of_accepted": 0.9124
+    },
+    {
+      "threshold": 0.45,
+      "coverage": 0.9698,
+      "accuracy_of_accepted": 0.9171
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.9447,
+      "accuracy_of_accepted": 0.9362
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.9246,
+      "accuracy_of_accepted": 0.9402
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.9045,
+      "accuracy_of_accepted": 0.95
+    },
+    {
+      "threshold": 0.65,
+      "coverage": 0.8844,
+      "accuracy_of_accepted": 0.9602
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.8643,
+      "accuracy_of_accepted": 0.9651
+    },
+    {
+      "threshold": 0.75,
+      "coverage": 0.8492,
+      "accuracy_of_accepted": 0.9704
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.8342,
+      "accuracy_of_accepted": 0.9699
+    },
+    {
+      "threshold": 0.85,
+      "coverage": 0.804,
+      "accuracy_of_accepted": 0.9812
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.7588,
+      "accuracy_of_accepted": 0.9868
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.6884,
+      "accuracy_of_accepted": 0.9927
+    }
+  ],
+  "epochs_trained": 70,
+  "best_epoch": 50,
+  "inference_ms_per_image": 74.19,
+  "inference_device": "Tesla T4",
+  "model_size_mb": 5.63,
+  "notes": "Test set has one image per class; one error changes test accuracy by 1/26 = 3.85 percentage points."
+}

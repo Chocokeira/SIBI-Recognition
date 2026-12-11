@@ -1,0 +1,13 @@
+{
+  "chosen_path": "B_savedmodel_graph",
+  "tensorflow": "2.21.0",
+  "keras": "3.15.1",
+  "tensorflowjs": "4.22.0",
+  "tfjs_node_check": "@tensorflow/tfjs 4.22.0 (cpu)",
+  "num_inputs": 19,
+  "max_abs_diff": 1.5497207641601562e-06,
+  "all_top_labels_match": true,
+  "stubbed_modules": [
+    "tensorflow_decision_forests"
+  ]
+}

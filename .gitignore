@@ -1,0 +1,35 @@
+# Python / environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dataset (1.88 GB, stays in Google Drive) - keep only the small docs/manifest
+dataset/*
+!dataset/README.md
+!dataset/dataset_manifest.csv
+
+# Training artefacts that are large or reproducible
+checkpoints/
+cache/
+extra_test/
+*.zip
+
+# Secrets / Google credentials - never commit
+.env
+*.env
+credentials*.json
+client_secret*.json
+token*.json
+service_account*.json
+.streamlit/secrets.toml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Parity test file contains dataset images - local test only
+docs/assets/parity_cases.json

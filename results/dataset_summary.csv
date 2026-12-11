@@ -1,0 +1,7 @@
+version,split,images,valid_images,corrupted_images,unlabelled_images,classes_present,missing_classes,min_width,max_width,min_height,max_height,median_width,median_height,formats,modes,total_mb,selected,used_after_cleaning
+RAW,test,26,26,0,0,26,-,2000,2000,2000,2000,2000.0,2000.0,JPEG,RGB,12.27,False,0
+RAW,train,468,468,0,0,26,-,2000,2500,2000,2500,2000.0,2000.0,JPEG,RGB,244.45,False,0
+RAW,val,52,52,0,0,26,-,2000,2000,2000,2000,2000.0,2000.0,JPEG,RGB,26.52,False,0
+V02,test,26,26,0,0,26,-,2000,2000,2000,2000,2000.0,2000.0,JPEG,RGB,12.27,True,26
+V02,train,1092,1092,0,0,26,-,750,4208,1334,4608,2000.0,2500.0,JPEG,RGB,1352.41,True,1015
+V02,val,220,220,0,0,26,-,750,4208,1334,4608,1932.0,2576.0,JPEG,RGB,330.94,True,199
